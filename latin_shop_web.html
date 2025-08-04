@@ -1,0 +1,107 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LATIN SHOP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>LATIN SHOP</h1>
+    <p>Bienvenido a tu tienda en línea de confianza</p>
+    <img src="logo.png" alt="Logo de LATIN SHOP" class="logo" />
+  </header>
+  <main>
+    <section>
+      <h2>Presentación</h2>
+      <p>Ofrecemos los mejores productos para toda Latinoamérica. Próximamente podrás pagar con tarjeta, usar herramientas exclusivas y mucho más.</p>
+    </section>
+    <section id="banners">
+      <h2>Banners promocionales</h2>
+      <img id="bannerImg" src="banners/banner1.jpg" alt="Banner principal"5ax />
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 LATIN SHOP. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>
+
+<!-- admin.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración - LATIN SHOP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Panel de Administración</h1>
+  <div id="login">
+    <label>Contraseña: <input type="password" id="pass" /></label>
+    <button onclick="checkPass()">Entrar</button>
+  </div>
+  <div id="panel" style="display:none">
+    <h2>Subir nuevo banner</h2>
+    <input type="file" id="bannerFile" accept="image/*" />
+    <button onclick="previewBanner()">Previsualizar</button>
+    <br /><br />
+    <img id="preview" style="max-width: 100%;" />
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
+
+/* style.css */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f8f8f8;
+  color: #333;
+}
+header {
+  background: #0077cc;
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+.logo {
+  width: 150px;
+  margin-top: 1rem;
+}
+main {
+  padding: 1rem 2rem;
+}
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #eee;
+}
+
+/* admin.js */
+const PASSWORD = "latinshop123"; // Cambia esto por una contraseña más segura
+
+function checkPass() {
+  const input = document.getElementById('pass').value;
+  if (input === PASSWORD) {
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('panel').style.display = 'block';
+  } else {
+    alert("Contraseña incorrecta");
+  }
+}
+
+function previewBanner() {
+  const file = document.getElementById("bannerFile").files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      document.getElementById("preview").src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+}
